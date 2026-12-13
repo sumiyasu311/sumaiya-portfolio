@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;       /* Clinical Teal */
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --accent: #0284c7;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --primary: #2dd4bf;       /* Soft Teal Accent */
+      --primary-dark: #14b8a6;
+      --primary-soft: rgba(45, 212, 191, 0.12);
+      --bg: #0c0f14;            /* Deep Black Background */
+      --ash-surface: #181c24;   /* Ash / Charcoal Card Surface */
+      --ash-elevated: #222834;  /* Lighter Ash Element */
+      --text-main: #f1f5f9;
+      --text-muted: #a1a1aa;    /* Ash / Silver Text */
+      --border: #2a313d;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       --radius: 14px;
     }
 
@@ -42,8 +42,8 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(12, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -110,9 +110,9 @@
 
     .badge {
       display: inline-block;
-      background: var(--primary-light);
+      background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid #ccfbf1;
+      border: 1px solid rgba(45, 212, 191, 0.3);
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -142,6 +142,10 @@
       margin-bottom: 1.8rem;
     }
 
+    .hero p strong {
+      color: var(--text-main);
+    }
+
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
@@ -162,8 +166,8 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      color: #090d12;
+      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.25);
     }
 
     .btn-primary:hover {
@@ -172,7 +176,7 @@
     }
 
     .btn-outline {
-      background: var(--surface);
+      background: var(--ash-surface);
       color: var(--text-main);
       border: 1px solid var(--border);
     }
@@ -184,7 +188,7 @@
 
     /* Monogram Placeholder (Replaceable with Photo Later) */
     .profile-card {
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--ash-surface), #12151c);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
@@ -197,16 +201,16 @@
       height: 135px;
       margin: 0 auto 1.1rem;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0f766e, #0ea5e9);
+      background: linear-gradient(135deg, #2dd4bf, #64748b);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      color: #0b0f14;
       font-family: 'Playfair Display', serif;
       font-size: 2.7rem;
       font-weight: 700;
       letter-spacing: 2px;
-      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.22);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
     .profile-card h3 {
@@ -255,7 +259,7 @@
     }
 
     .card {
-      background: var(--surface);
+      background: var(--ash-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.6rem;
@@ -265,7 +269,7 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: #99f6e4;
+      border-color: rgba(45, 212, 191, 0.45);
     }
 
     .card-tag {
@@ -273,7 +277,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--primary);
-      background: var(--primary-light);
+      background: var(--primary-soft);
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
       margin-bottom: 0.75rem;
@@ -306,23 +310,24 @@
     }
 
     .skill-pill {
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--ash-elevated);
+      color: #d4d4d8;
       font-size: 0.83rem;
       font-weight: 500;
       padding: 0.38rem 0.8rem;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #333b49;
     }
 
     /* Contact Section */
     .contact-box {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #1b202a 0%, #11151c 100%);
+      border: 1px solid var(--border);
+      color: var(--text-main);
       border-radius: 20px;
       padding: 2.5rem 2rem;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.2);
+      box-shadow: var(--shadow);
     }
 
     .contact-box h2 {
@@ -332,7 +337,7 @@
     }
 
     .contact-box p {
-      color: #ccfbf1;
+      color: var(--text-muted);
       max-width: 560px;
       margin: 0 auto 1.6rem;
       font-size: 0.96rem;
@@ -346,8 +351,8 @@
     }
 
     .contact-btn {
-      background: #ffffff;
-      color: var(--primary-dark);
+      background: var(--primary);
+      color: #090d12;
       text-decoration: none;
       padding: 0.75rem 1.35rem;
       border-radius: 10px;
@@ -357,7 +362,7 @@
     }
 
     .contact-btn:hover {
-      background: #f0fdfa;
+      background: var(--primary-dark);
       transform: translateY(-2px);
     }
 
@@ -409,11 +414,11 @@
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--surface);
+        background: var(--ash-surface);
         padding: 1.2rem 1.5rem;
         border-bottom: 1px solid var(--border);
         gap: 1rem;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
       }
 
       .nav-links.active {
@@ -601,7 +606,7 @@
         <p>Feel free to reach out for academic discussions, research collaborations, or professional networking.</p>
         <div class="contact-links">
           <a href="mailto:sumiyasu311@gmail.com" class="contact-btn">Email: sumiyasu311@gmail.com</a>
-          <!-- নিচের # এর জায়গায় আপনার LinkedIn প্রোফাইল লিংকটি বসিয়ে দেবেন -->
+          <!-- নিচের লিংকের জায়গায় আপনার LinkedIn প্রোফাইল লিংকটি বসিয়ে দেবেন -->
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-btn">LinkedIn Profile</a>
         </div>
       </div>

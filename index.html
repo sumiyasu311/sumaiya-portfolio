@@ -1,564 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sumaiya Hossain — Pharmacy Portfolio</title>
-<meta name="description" content="Professional portfolio of Sumaiya Hossain — B.Pharm student at Manarat International University, focused on digital health, pharmacovigilance, and cheminformatics.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#ffffff;
-    --bg-soft:#f8f9fc;
-    --white:#ffffff;
-    --ink:#1e293b;
-    --ink-soft:#475569;
-    --muted:#64748b;
-    --line:#e2e8f0;
-    --line-strong:#cbd5e1;
-    --teal:#0f766e;
-    --teal-deep:#115e59;
-    --teal-soft:#ecfdf5;
-    --teal-strong:#047857;
-    --amber:#d97706;
-    --amber-soft:#fffbeb;
-    --grad:linear-gradient(135deg,#0f766e,#14b8a6 45%,#d97706);
-    --shadow:0 20px 50px rgba(15,24,39,.08);
-    --shadow-sm:0 8px 24px rgba(15,24,39,.06);
-    --radius:28px;
-    --max:1100px;
-    color-scheme:light;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:92px}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased
-  }
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;margin:0;line-height:1.12}
-  p{margin:0}
-  img,svg{display:block;max-width:100%;height:auto}
-  :focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:6px}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-  /* helpers */
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg-soft);color:var(--teal);font:600 .72rem 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(15,118,110,.12)}
-  .container{max-width:100%}
-  .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-  .reveal.in{opacity:1;transform:none}
-  .grain{position:fixed;inset:0;z-index:10000;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .progress{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber));transform:scaleX(0);transform-origin:left;z-index:100;transition:transform .1s linear}
-  .to-top{position:fixed;right:24px;bottom:24px;z-index:90;width:48px;height:48px;border-radius:12px;border:1px solid var(--line-strong);background:var(--white);color:var(--teal);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;box-shadow:var(--shadow-sm);transition:opacity .3s,transform .3s,background .3s;display:grid;place-items:center}
-  .to-top.show{opacity:1;transform:none;pointer-events:auto}
-  .to-top:hover{background:var(--teal);color:#fff}
-  .toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,18px);padding:10px 18px;border-radius:999px;border:1px solid rgba(15,118,110,.2);background:#fff;color:var(--ink);font-size:.8rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 16px 40px rgba(15,24,39,.12)}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .menu-btn{display:none;width:46px;height:46px;border-radius:11px;place-items:center;border:1px solid var(--line-strong);background:var(--white);color:var(--ink);cursor:pointer;position:fixed;right:24px;top:22px;z-index:110}
-  .menu-btn:hover{border-color:var(--teal)}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumaiya Hossain | Pharmacy Undergraduate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;       /* Clinical Teal */
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
 
-/* ---------- NAV ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
-.nav.scrolled{background:rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(15,24,39,.04)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
-.brand-mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 .8rem 'Inter',sans-serif;letter-spacing:.04em;box-shadow:0 10px 22px rgba(15,118,110,.2)}
-.brand-text{font:700 .9rem 'Fraunces',serif;color:var(--ink)}
-.brand-text b{color:var(--teal)}
-.nav-links{display:flex;gap:4px}
-.nav-links a{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:10px;color:var(--ink-soft);text-decoration:none;font:500 .8rem 'Inter',sans-serif;white-space:nowrap;transition:color .2s,background .2s}
-.nav-links a:hover{color:var(--teal);background:var(--teal-soft)}
-.nav-links a.on{color:var(--teal-deep);background:var(--teal-soft);font-weight:600}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;background:var(--teal);color:#fff;text-decoration:none;font:600 .8rem 'Inter',sans-serif;white-space:nowrap;box-shadow:0 10px 24px rgba(15,118,110,.18);transition:background .2s,transform .2s,box-shadow .2s}
-.nav-cta:hover{background:var(--teal-deep);transform:translateY(-1px);box-shadow:0 14px 28px rgba(15,118,110,.22)}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-/* ---------- HERO ---------- */
-.hero{position:relative;padding:150px 0 110px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-.hero-copy{display:flex;flex-direction:column;gap:18px}
-.hero-eyebrow{font:600 .75rem 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
-.hero h1{font:700 3rem 'Fraunces',serif;color:var(--ink);margin:0;letter-spacing:-.03em}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero .role{font:600 1.05rem 'Inter',sans-serif;color:var(--teal);margin:0;letter-spacing:.01em}
-.hero .lead{color:var(--muted);font-size:1.05rem;max-width:46ch;line-height:1.7}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;text-decoration:none;font:600 .85rem 'Inter',sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
-.hero .btn.primary{background:var(--teal);color:#fff;box-shadow:0 10px 26px rgba(15,118,110,.18)}
-.hero .btn.primary:hover{background:var(--teal-deep);transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,118,110,.24)}
-.hero .btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line-strong)}
-.hero .btn.ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
-.hero-meta{margin-top:34px;display:flex;gap:30px;flex-wrap:wrap}
-.meta-item{display:flex;flex-direction:column}
-.meta-item b{font:700 1.35rem 'Fraunces',serif;color:var(--ink)}
-.meta-item span{font:.65rem 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-/* ---------- HERO PHOTO CARD ---------- */
-.hero-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
-.pharmacy-badge{position:relative;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-deep);font:600 1rem 'Fraunces',serif;box-shadow:0 12px 28px rgba(15,118,110,.18)}
-.pharmacy-badge .ic{width:26px;height:26px;stroke-width:1.5;fill:none;stroke:currentColor}
-.hero-card h2{font:700 1.5rem 'Fraunces',serif;color:var(--ink);margin:0}
-.hero-card .student-id{font:700 1rem 'Inter',sans-serif;color:var(--ink);letter-spacing:.05em}
-.hero-card .location{color:var(--muted);font-size:.9rem;margin-top:4px}
-.hero-card .email{color:var(--ink);font-size:.92rem;word-break:break-all;margin-top:6px}
-.profile-tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);font-size:.72rem;font-weight:500}
+    /* Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-/* ---------- SECTIONS ---------- */
-.sec{position:relative;padding:96px 0}
-.sec + .sec{border-top:1px solid var(--line)}
-.sec-head{margin-bottom:36px;max-width:62ch}
-.sec-num{font:700 1.5rem 'Fraunces',serif;color:var(--amber);line-height:1}
-.eyebrow-label{display:block;font:700 .68rem 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
-.sec h2{font:700 1.9rem 'Fraunces',serif;letter-spacing:-.02em;color:var(--ink)}
-.subtitle{color:var(--muted);font-size:1.05rem;margin-top:10px;max-width:54ch}
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-/* ---------- ABOUT ---------- */
-.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
-.about-copy{display:flex;flex-direction:column;gap:16px}
-.big{font:500 1.25rem 'Inter',sans-serif;color:var(--ink);margin-bottom:2px}
-.about-copy p{color:var(--muted);font-size:.98rem;line-height:1.7}
-.strength-list{margin-top:4px;display:grid;gap:10px}
-.strength-list div{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--ink-soft)}
-.check{width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:grid;place-items:center;font-size:.75rem;font-weight:700;flex:none}
-.glance{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
-.glance h3{display:flex;align-items:center;gap:8px;font:600 1.1rem 'Fraunces',serif;margin-bottom:16px;color:var(--ink)}
-.glance-row{display:flex;justify-content:space-between;padding:7px 0;font-size:.88rem;color:var(--ink-soft);border-bottom:1px solid var(--line)}
-.glance-row:last-of-type{border-bottom:0}
-.glance-row span{color:var(--muted);flex:none}
-.glance-row b{font-weight:600;text-align:right;word-break:break-all;color:var(--ink)}
-.copy-btn{width:100%;margin-top:14px;padding:10px;border-radius:999px;border:1px solid rgba(15,118,110,.25);background:var(--teal-soft);color:var(--teal-deep);font:600 .8rem 'Inter',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
-.copy-btn:hover{background:#d9f2ee;border-color:rgba(15,118,110,.45)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tag{padding:5px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);font-size:.7rem;font-weight:500}
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
 
-/* ---------- EDUCATION ---------- */
-.timeline{position:relative;padding-left:30px;display:grid;gap:24px}
-.timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal),rgba(15,118,110,.1))}
-.tl-item{position:relative}
-.tl-dot{position:absolute;left:-22px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(15,118,110,.14)}
-.edu-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .3s,border-color .3s}
-.edu-card:hover{transform:translateY(-3px);border-color:#cfe4e2}
-.edu-card .meta{display:block;font:600 .65rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
-.edu-card h3{font:600 1.15rem 'Fraunces',serif;margin:0 0 6px}
-.edu-card .sub{color:var(--muted);font-size:.88rem;margin:0 0 10px}
-.edu-card p{color:var(--muted);font-size:.9rem;line-height:1.6}
-.tags-edu{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.tag-edu{padding:4px 9px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);font-size:.68rem;font-weight:500}
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
 
-/* ---------- EXPERTISE ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-3px);border-color:#cfe4e2}
-.card-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-deep);margin-bottom:14px}
-.card-icon .ic{width:22px;height:22px;stroke-width:1.5;fill:none;stroke:currentColor}
-.card h3{font:600 1rem 'Fraunces',serif;margin:0 0 6px}
-.card p{color:var(--muted);font-size:.88rem;line-height:1.55}
-.card .tags{margin-top:10px}
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-/* ---------- AREAS OF INTEREST ---------- */
-.interests .card-icon{background:var(--amber-soft);color:var(--amber)}
-.interests .card h3{color:var(--ink)}
-.interests .card:hover{border-color:#fde6b3}
-.interests .card h3{color:var(--amber-ink)}
-.areas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.area-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);text-align:center;transition:transform .3s}
-.area-card:hover{transform:translateY(-4px);border-color:#cfe4e2}
-.area-icon{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber);margin:0 auto 16px}
-.area-card h3{font:600 1.05rem 'Fraunces',serif;color:var(--ink);margin-bottom:10px}
-.area-card p{color:var(--muted);font-size:.9rem;line-height:1.55}
-.area-card .tags{margin-top:12px;justify-content:center}
+    .nav-links a:hover {
+      color: var(--primary);
+    }
 
-/* ---------- CONTACT ---------- */
-.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.contact-copy h2{font:700 2rem 'Fraunces',serif;margin-bottom:14px}
-.contact-copy p{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:0}
-.contact-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
-.contact-card h3{font:600 1.1rem 'Fraunces',serif;margin:0 0 8px}
-.contact-card p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
-.cc-row{display:flex;align-items:center;padding:6px 0;font-size:.88rem;color:var(--ink-soft);gap:9px}
-.cc-row .ic{width:16px;height:16px;color:var(--teal)}
-.cc-row a{color:var(--ink);text-decoration:none;word-break:break-all}
-.cc-row a:hover{color:var(--teal)}
-.contact .btns{margin-top:20px;gap:10px;flex-wrap:wrap}
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
 
-/* ---------- FOOTER ---------- */
-footer{background:#f8f9fc;border-top:1px solid var(--line-strong);padding:44px 0 22px}
-.footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:30px}
-.footer-brand a{display:flex;align-items:center;gap:8px;text-decoration:none}
-.footer-brand .brand-mark{width:34px;height:34px}
-.footer-brand p{color:var(--muted);font-size:.88rem;margin-top:8px;max-width:28ch}
-.footer-col h4{font:700 .68rem 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.footer-col a{display:block;color:var(--ink-soft);text-decoration:none;font-size:.86rem;padding:4px 0;transition:color .2s}
-.footer-col a:hover{color:var(--teal)}
-.footer-bottom{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-strong);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem}
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width:960px){
-  .about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
-  .footer-grid{grid-template-columns:1fr}
-  .footer-brand{grid-column:1/-1}
-  .hero .wrap{grid-template-columns:1fr;gap:36px}
-  .hero-card{order:-1}
-  .hero h1{font-size:2.4rem}
-}
-@media (max-width:820px){
-  .nav-in{padding:12px 16px}
-  .nav-links{display:none}
-  .menu-btn{display:grid}
-  .sec{padding:72px 0}
-  .hero{padding:120px 0 80px}
-  .hero h1{font-size:2.1rem}
-}
-@media (max-width:540px){
-  .wrap{padding:0 16px}
-  .hero h1{font-size:clamp(1.9rem,6vw,2.4rem)}
-  .sec-num{min-width:26px;font-size:1.2rem}
-  .hero-card,.glance,.contact-card,.edu-card,.card,.area-card{padding:20px}
-  .to-top{right:16px;bottom:16px}
-  .footer-brand{grid-column:1/-1}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #ccfbf1;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Monogram Placeholder (Replaceable with Photo Later) */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .monogram-circle {
+      width: 135px;
+      height: 135px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f766e, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.22);
+    }
+
+    .profile-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #99f6e4;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .card .meta {
+      font-size: 0.86rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills Pill List */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .skill-pill {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.2);
+    }
+
+    .contact-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-box p {
+      color: #ccfbf1;
+      max-width: 560px;
+      margin: 0 auto 1.6rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 3rem;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .profile-card {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 1.55rem;
+      }
+
+      .contact-box {
+        padding: 2rem 1.2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
-<div class="progress" id="progress"></div>
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Sumaiya.</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-<nav class="nav" id="nav">
-  <div class="nav-in">
-    <a href="#home" class="brand" aria-label="Sumaiya Hossain — home">
-      <span class="brand-mark">SH</span>
-      <span class="brand-text">Sumaiya <b>Hossain</b></span>
-    </a>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#home" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6c1 0 6-.108 6-2v-4c0-1.108-.108-2-2-2H12c-1 0-.108 1-2 2z"/></svg><span>Home</span></a>
-      <a href="#about"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>About</span></a>
-      <a href="#education"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16h-5v-4c0-2.21-1.79-4-4-4S9 9.79 9 12v4H5l-2 2 1 1h14l1-1-2-2z"/></svg><span>Education</span></a>
-      <a href="#expertise"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zM16 11v3a4 4 0 00-8 0v-3a2 2 0 014 0v3a2 2 0 01-4 0v-3a2 2 0 014 0"/></svg><span>Expertise</span></a>
-      <a href="#interests"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Interests</span></a>
-      <a href="#contact"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0L2 22l-2-2h8l2-2zm0 16v-6h8v6l2-2z"/></svg><span>Contact</span></a>
-    </nav>
-    <a class="nav-cta" href="mailto:sumiyasu311@gmail.com"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0L2 22l-2-2h8l2-2zm0 16v-6h8v6l2-2z"/></svg> Contact Me</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg class="ic" id="menuIcon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </div>
-</nav>
+  <main class="container">
 
-<main>
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow-label">Welcome to my professional portfolio</span>
-          <h1>Sumaiya <em>Hossain</em></h1>
-          <p class="role">B.Pharm Student · Digital Health &amp; Cheminformatics</p>
-          <p class="lead">A detail-oriented pharmacy student committed to safer medicines through digital health tools, pharmacovigilance, and computational chemistry.</p>
-          <div class="btns">
-            <a class="btn primary" href="#about">View My Profile</a>
-            <a class="btn ghost" href="#contact">Get in Touch</a>
-          </div>
-          <div class="hero-meta">
-            <div class="meta-item"><b>B.Pharm</b><span>Undergraduate</span></div>
-            <div class="meta-item"><b>03</b><span>Core Skills</span></div>
-            <div class="meta-item"><b>MIU</b><span>University</span></div>
-          </div>
-        </div>
-
-        <div class="hero-card reveal" style="--i:1">
-          <div class="pharmacy-badge"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.86 1.93 5.31 4.59 6.41l-2.36 5.84L12 18l2.77 3.24L16.41 20.41C18.07 19.31 20 16.86 20 14c0-3.87-3.13-7-7-7zM12 11a1 1 0 011-1c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1c-.55 0-1-.45-1-1s.45-1 1-1z"/></svg></div>
-          <h2>Sumaiya Hossain</h2>
-          <p class="student-id">Student ID: 2547BPM02114</p>
-          <p class="location">Department of Pharmacy · Manarat International University</p>
-          <p class="email">sumiyasu311@gmail.com</p>
-          <div class="profile-tags">
-            <span class="tag">Digital Health</span>
-            <span class="tag">Pharmacovigilance</span>
-            <span class="tag">Cheminformatics</span>
-          </div>
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div>
+        <span class="badge">Aspiring Pharmaceutical Scientist</span>
+        <h1>Sumaiya Hossain</h1>
+        <p class="subtitle">Undergraduate Student in Pharmacy | Manarat International University</p>
+        <p>
+          Passionate about pharmaceutical sciences with a strong vision to build a career in <strong>Medicine Formulation and Development</strong>. Combining academic foundation in pharmacy, collaborative research assistance, creative visual arts, and small-business entrepreneurship to grow into a versatile professional.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          <a href="#experience" class="btn btn-outline">Explore My Journey</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section class="sec about" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">01</span>
-        <div><span class="eyebrow-label">Profile</span><h2>About Me</h2><p class="subtitle">A growing interest in making medicines safer through data, digital tools, and clear communication.</p></div>
+      <div class="profile-card">
+        <!-- ভবিষ্যতে ছবি যোগ করতে চাইলে নিচের div-এর বদলে <img src="your-photo.jpg" alt="Sumaiya Hossain" style="width:135px;height:135px;border-radius:50%;object-fit:cover;margin-bottom:1.1rem;"> ব্যবহার করবেন -->
+        <div class="monogram-circle">SH</div>
+        <h3>Sumaiya Hossain</h3>
+        <span>B.Pharm (Expected 2029)</span>
+        <span>Dhaka, Bangladesh</span>
       </div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="big">I believe excellent pharmacy is equal parts <em>scientific rigour</em>, <em>clear communication</em>, and genuine care for patients.</p>
-          <p>I am a pharmacy student at Manarat International University with a growing focus on digital health, pharmacovigilance, and cheminformatics. My academic work explores how mobile health tools, safety reporting systems, and computational methods can support safer, more patient-centred outcomes.</p>
-          <p>I enjoy turning complex scientific information into clear, useful communication — from structured research writing to thoughtful visual design. I am looking for opportunities where I can apply analytical thinking, laboratory discipline, and digital tools to real-world healthcare challenges.</p>
-          <div class="strength-list">
-            <div><span class="check">✓</span> Detail-oriented academic work and careful documentation</div>
-            <div><span class="check">✓</span> Clear written and visual communication</div>
-            <div><span class="check">✓</span> Curious, adaptable, and eager to learn</div>
-          </div>
-        </div>
-        <aside class="glance reveal" style="--i:1">
-          <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> At a Glance</h3>
-          <div class="glance-row"><span>Name</span><b>Sumaiya Hossain</b></div>
-          <div class="glance-row"><span>Department</span><b>Pharmacy</b></div>
-          <div class="glance-row"><span>University</span><b>Manarat International University</b></div>
-          <div class="glance-row"><span>Student ID</span><b>2547BPM02114</b></div>
-          <div class="glance-row"><span>Location</span><b>Dhaka, Bangladesh</b></div>
-          <div class="glance-row"><span>Email</span><b><a href="mailto:sumiyasu311@gmail.com">sumiyasu311@gmail.com</a></b></div>
-          <button class="copy-btn" type="button" data-copy="sumiyasu311@gmail.com"><svg class="ic" viewBox="0 0 24 24"><path d="M16 3H4a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8zM2 5h14l2-2H4a2 2 0 00-2 2z"/></svg> Copy email</button>
-        </aside>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EDUCATION -->
-  <section class="sec" id="education">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">02</span>
-        <div><span class="eyebrow-label">Academic background</span><h2>Education</h2><p class="subtitle">Building a foundation in pharmaceutical sciences with applied research writing.</p></div>
+    <!-- Education Section -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+        <p>Academic background and qualifications</p>
       </div>
-      <div class="timeline">
-        <div class="tl-item reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <article class="edu-card">
-            <span class="meta">Undergraduate · Department of Pharmacy</span>
-            <h3>Bachelor of Pharmacy (B.Pharm)</h3>
-            <p class="sub">Manarat International University</p>
-            <p>Building a foundation in pharmaceutical sciences, clinical practice, and evidence-based care — with a growing interest in digital health and computational tools.</p>
-            <div class="tags-edu">
-              <span class="tag-edu">Pharmaceutics</span><span class="tag-edu">Pharmacology</span><span class="tag-edu">Medicinal Chemistry</span><span class="tag-edu">Pharmacognosy</span><span class="tag-edu">Clinical Pharmacy</span><span class="tag-edu">Hospital Pharmacy</span><span class="tag-edu">Pharmaceutical Analysis</span><span class="tag-edu">Microbiology</span>
-            </div>
-          </article>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">2025 – 2029 (Expected)</span>
+          <h3>Bachelor of Pharmacy (B.Pharm)</h3>
+          <p class="meta">Manarat International University • Department of Pharmacy</p>
+          <p>Building core knowledge in pharmaceutics, organic & inorganic chemistry, physiology, biochemistry, and pharmaceutical microbiology with a focus on drug formulation.</p>
         </div>
-        <div class="tl-item reveal" style="--i:1">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <article class="edu-card">
-            <span class="meta">Academic focus</span>
-            <h3>Digital Health &amp; Cheminformatics</h3>
-            <p class="sub">Applied reading, writing &amp; research</p>
-            <p>Exploring mHealth, pharmacovigilance, and cheminformatics through structured academic papers and applied research writing.</p>
-            <div class="tags-edu">
-              <span class="tag-edu">mHealth</span><span class="tag-edu">Pharmacovigilance</span><span class="tag-edu">Cheminformatics</span><span class="tag-edu">Data Literacy</span>
-            </div>
-          </article>
+        <div class="card">
+          <span class="card-tag">Higher Secondary (HSC)</span>
+          <h3>Rajendrapur Cantonment Public School and College</h3>
+          <p class="meta">Science Group • GPA: 5.00 / 5.00</p>
+          <p>Completed higher secondary education with distinction, developing a solid analytical base in chemistry, biology, and scientific reasoning.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERTISE -->
-  <section class="sec" id="expertise">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">03</span>
-        <div><span class="eyebrow-label">What I bring</span><h2>Expertise</h2><p class="subtitle">Three core capabilities that support academic and healthcare settings.</p></div>
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Skills & Competencies</h2>
+        <p>Academic, technical, creative, and interpersonal strengths</p>
       </div>
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-          <h3>MS Office</h3>
-          <p>Word, Excel, and PowerPoint for academic writing, data organization, and clear professional presentations.</p>
-          <div class="tags"><span class="tag">Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span></div>
-        </article>
-        <article class="card reveal" style="--i:1">
-          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/></svg></div>
-          <h3>Laboratory Techniques</h3>
-          <p>Hands-on experience with solution preparation, titration, spectrophotometry, microbial culture, and basic analytical procedures.</p>
-          <div class="tags"><span class="tag">Titration</span><span class="tag">Spectrophotometry</span><span class="tag">Culture</span></div>
-        </article>
-        <article class="card reveal" style="--i:2">
-          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M12 1a7 7 0 00-7 7c0 .74.11 1.45.31 2.11l1.6 6.49M12 1a7 7 0 017 7c0 .74-.11 1.45-.31 2.11l-1.6 6.49"/></svg></div>
-          <h3>Art &amp; Design</h3>
-          <p>Creative presentation, layout, and visual communication that make scientific ideas easier to understand.</p>
-          <div class="tags"><span class="tag">Layout</span><span class="tag">Typography</span><span class="tag">Visual Storytelling</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERESTS -->
-  <section class="sec" id="interests">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">04</span>
-        <div><span class="eyebrow-label">Where I'm headed</span><h2>Areas of Interest</h2><p class="subtitle">Three fields shaping my academic journey and future.</p></div>
-      </div>
-      <div class="areas-grid">
-        <article class="area-card interests reveal">
-          <div class="area-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M12 3v18"/></svg></div>
-          <h3>Digital Health &amp; mHealth</h3>
-          <p>How mobile applications and digital platforms can support medication adherence, self-management, and better patient outcomes.</p>
-          <div class="tags"><span class="tag">mHealth</span><span class="tag">Patient Engagement</span></div>
-        </article>
-        <article class="area-card interests reveal" style="--i:1">
-          <div class="area-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zM16 11v3a4 4 0 00-8 0v-3a2 2 0 014 0v3a2 2 0 01-4 0v-3a2 2 0 014 0"/></svg></div>
-          <h3>Pharmacovigilance &amp; Drug Safety</h3>
-          <p>How adverse drug reactions are detected, reported, and prevented — keeping medicines safer in real-world use.</p>
-          <div class="tags"><span class="tag">ADR Reporting</span><span class="tag">Medication Safety</span></div>
-        </article>
-        <article class="area-card interests reveal" style="--i:2">
-          <div class="area-icon"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h8.48a2 2 0 002-1.61L23 6H1M1 17l2.75-11h12.5l2.75 11z"/></svg></div>
-          <h3>Cheminformatics &amp; Computation</h3>
-          <p>Using molecular data and computational tools to ask better questions in drug discovery and pharmaceutical research.</p>
-          <div class="tags"><span class="tag">Molecular Data</span><span class="tag">Computational Tools</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="sec contact" id="contact">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">05</span>
-        <div><span class="eyebrow-label">Contact</span><h2>Let's Connect</h2><p class="subtitle">Open to internships and entry-level opportunities in pharmacy and digital health.</p></div>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-copy reveal">
-          <h2>Open to internships and entry-level opportunities.</h2>
-          <p>I am looking for opportunities in pharmacy, digital health, and pharmaceutical research where I can contribute analytical thinking, laboratory discipline, and clear communication. The fastest way to reach me is email.</p>
-          <div class="btns" style="margin-top:20px">
-            <a class="btn primary" href="mailto:sumiyasu311@gmail.com"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0L2 22l-2-2h8l2-2zm0 16v-6h8v6l2-2z"/></svg> Send an Email</a>
-            <button class="btn ghost" type="button" data-copy="sumiyasu311@gmail.com"><svg class="ic" viewBox="0 0 24 24"><path d="M16 3H4a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8zM2 5h14l2-2H4a2 2 0 00-2 2z"/></svg> Copy Email</button>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">Pharmacy & Lab</span>
+          <h3>Scientific & Lab Skills</h3>
+          <div class="skill-list">
+            <span class="skill-pill">Basic Laboratory Techniques</span>
+            <span class="skill-pill">Chemical Handling & Titration</span>
+            <span class="skill-pill">Formulation Fundamentals</span>
+            <span class="skill-pill">Scientific Documentation</span>
+            <span class="skill-pill">Literature Review</span>
           </div>
         </div>
-        <aside class="contact-card reveal" style="--i:1">
-          <h3>Sumaiya Hossain</h3>
-          <p>B.Pharm Student · Department of Pharmacy</p>
-          <div class="cc-row"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0L2 22l-2-2h8l2-2zm0 16v-6h8v6l2-2z"/></svg><a href="mailto:sumiyasu311@gmail.com">sumiyasu311@gmail.com</a></div>
-          <div class="cc-row"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-3 9-3 9h-6s-3-2-3-9c0-7 3-9 3-9z"/></svg><span>Dhaka, Bangladesh</span></div>
-          <div class="cc-row"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16h-4v-3a2 2 0 00-2-2H6a2 2 0 00-2 2v3H2v14a2 2 0 002 2h16a2 2 0 002-2V16z"/></svg><span>Manarat International University</span></div>
-          <div class="cc-row"><svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a2.828 2.828 0 114 4L24 17.828l-11-11A2.828 2.828 0 0111.172 3H10"/></svg><a href="https://github.com/sumiyasu311" target="_blank" rel="noopener">github.com/sumiyasu311</a></div>
-        </aside>
+        <div class="card">
+          <span class="card-tag">Digital & Professional</span>
+          <h3>Tools & Soft Skills</h3>
+          <div class="skill-list">
+            <span class="skill-pill">MS Word, Excel & PowerPoint</span>
+            <span class="skill-pill">Academic Presentations</span>
+            <span class="skill-pill">Team Collaboration</span>
+            <span class="skill-pill">Time Management</span>
+            <span class="skill-pill">Entrepreneurship</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-tag">Creative & Communication</span>
+          <h3>Languages & Visual Art</h3>
+          <div class="skill-list">
+            <span class="skill-pill">Different Languages</span>
+            <span class="skill-pill">Multilingual Communication</span>
+            <span class="skill-pill">Drawing & Sketching</span>
+            <span class="skill-pill">Creative Visual Design</span>
+            <span class="skill-pill">Content Curation</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="brand" aria-label="Sumaiya Hossain — home">
-          <span class="brand-mark">SH</span>
-          <span class="brand-text">Sumaiya <b>Hossain</b></span>
-        </a>
-        <p>Pharmacy student with an interest in digital health, medication safety, and clear scientific communication.</p>
+    <!-- Experience, Business & Extracurricular Section -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Experience, Entrepreneurship & Activities</h2>
+        <p>Research assistance, business initiative, and campus involvement</p>
       </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#interests">Interests</a>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">Academic Collaboration</span>
+          <h3>Senior Project & Research Support</h3>
+          <p class="meta">Department of Pharmacy, MIU</p>
+          <p>Assisted senior pharmacy students in their academic projects and lab workflows—gaining early hands-on exposure to experimental observation, data organization, and teamwork.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Entrepreneurship</span>
+          <h3>Founder & Page Manager</h3>
+          <p class="meta">Online Saree & Aesthetic Boutique</p>
+          <p>Independently managing an online business venture—handling product curation, visual presentation, creative caption writing, customer communication, and order management.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Extracurricular & Art</span>
+          <h3>Creative Arts & Campus Engagement</h3>
+          <p class="meta">Illustration, Presentations & Student Initiatives</p>
+          <p>Active in academic seminar presentations, student welfare initiatives, and hand-drawn sketching/illustration paired with storytelling.</p>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <a href="mailto:sumiyasu311@gmail.com">Email</a>
-        <a href="https://github.com/sumiyasu311" target="_blank" rel="noopener">GitHub</a>
-        <a href="#contact">Contact</a>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+      <div class="section-header">
+        <h2>Courses & Certifications</h2>
+        <p>Continuous learning beyond the classroom</p>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Sumaiya Hossain. All rights reserved.</span>
-      <span>Dhaka, Bangladesh</span>
-    </div>
-  </div>
-</footer>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">Completed Coursework</span>
+          <h3>Skill Development & Academic Courses</h3>
+          <p class="meta">Verified Certificates Available</p>
+          <p>Completed multiple online and skill-based courses to strengthen academic, digital, and professional readiness. <em>(Specific course titles & credential links will be updated shortly.)</em></p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Upcoming Milestone</span>
+          <h3>Formulation & Pharmaceutical Research</h3>
+          <p class="meta">Future Specialization Goal</p>
+          <p>Actively preparing to undertake undergraduate research projects focused on drug delivery systems and medicine formulation development.</p>
+        </div>
+      </div>
+    </section>
 
-<button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19l-7-7 7-7 7 7z"/></svg></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Let's Connect</h2>
+        <p>Feel free to reach out for academic discussions, research collaborations, or professional networking.</p>
+        <div class="contact-links">
+          <a href="mailto:sumiyasu311@gmail.com" class="contact-btn">Email: sumiyasu311@gmail.com</a>
+          <!-- নিচের # এর জায়গায় আপনার LinkedIn প্রোফাইল লিংকটি বসিয়ে দেবেন -->
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-btn">LinkedIn Profile</a>
+        </div>
+      </div>
+    </section>
 
-<noscript><style>.reveal{opacity:1;transform:none}.hero-copy>*,.hero-card{opacity:1;transform:none}</style></noscript>
+  </main>
 
-<script>
-  const nav = document.getElementById('nav');
-  const progress = document.getElementById('progress');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const toTop = document.getElementById('toTop');
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinksEl = document.getElementById('navLinks');
+  <footer>
+    <p>&copy; 2026 Sumaiya Hossain. Built with passion for Pharmacy & Innovation.</p>
+  </footer>
 
-  function onScroll(){
-    const y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 20);
-    toTop.classList.toggle('show', y > 600);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
-    let current = 'home';
-    const sections = ['home','about','education','expertise','interests','contact'];
-    for (const s of sections) {
-      const el = document.querySelector('#' + s);
-      if (el && el.getBoundingClientRect().top <= 160) current = el.id;
-    }
-    if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) current = 'contact';
-    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + current));
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+  <script>
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
     });
-  }, {threshold:.10, rootMargin:'0px 0px -60px 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  menuBtn.addEventListener('click', () => {
-    const open = navLinksEl.classList.toggle('open');
-    document.getElementById('menuIcon').setAttribute('href', open ? '#i-close' : '#i-menu');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  navLinks.forEach(a => a.addEventListener('click', () => {
-    navLinksEl.classList.remove('open');
-    document.getElementById('menuIcon').setAttribute('href', '#i-menu');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
-  document.addEventListener('click', (e) => {
-    if (navLinksEl.classList.contains('open') && !navLinksEl.contains(e.target) && !menuBtn.contains(e.target)) {
-      navLinksEl.classList.remove('open');
-      document.getElementById('menuIcon').setAttribute('href', '#i-menu');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
-
-  async function copyText(text){
-    try { await navigator.clipboard.writeText(text); return true; }
-    catch (err) {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      ta.remove(); return true;
-    }
-  }
-  let toastTimer;
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      await copyText(btn.getAttribute('data-copy'));
-      toast.textContent = 'Email copied to clipboard';
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
     });
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+  </script>
 </body>
 </html>
